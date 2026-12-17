@@ -1,4 +1,4 @@
-# SPL Pocket uygulamasının okuduğu versions.json ve apps.json dosyalarını 6 saatte bir yeniler.
+# SPL Pocket uygulamasının okuduğu versions.json, apps.json ve issues.json dosyalarını 6 saatte bir yeniler.
 # Yalnızca içerik değiştiğinde commit atar.
 name: versions.json
 
@@ -35,15 +35,20 @@ jobs:
       - name: Build apps.json
         run: python3 scripts/build_apps.py apps.json
 
+      # Enterprise/ES sorun listeleri docs.splunk.com kapanınca boş kaldı; Cloud yama sayfasındaki düzeltilen sorunlar.
+      - name: Build issues.json
+        run: python3 scripts/build_issues.py issues.json
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- versions.json apps.json && [ -z "$(git ls-files --others --exclude-standard -- apps.json)" ]; then
-            echo "versions.json and apps.json unchanged"
+          if git diff --quiet -- versions.json apps.json issues.json && [ -z "$(git ls-files --others --exclude-standard -- apps.json issues.json)" ]; then
+            echo "versions.json, apps.json and issues.json unchanged"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add versions.json
           if [ -f apps.json ]; then git add apps.json; fi
-          git commit -m "Update versions.json / apps.json"
+          if [ -f issues.json ]; then git add issues.json; fi
+          git commit -m "Update versions.json / apps.json / issues.json"
           git push

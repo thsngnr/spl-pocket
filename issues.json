@@ -1,0 +1,1099 @@
+{
+ "source": "https://help.splunk.com/en/splunk-cloud-platform/release-notes/10.8/splunk-cloud-platform-release-notes/splunk-cloud-platform-maintenance-patch-release-information",
+ "cloudFixed": {
+  "10.8": [
+   {
+    "build": "10.8.0.4",
+    "date": "2026-12-10",
+    "groups": [
+     {
+      "title": "Saved search, alerting, scheduling, and job management issues",
+      "items": [
+       {
+        "id": "SPL-323816",
+        "text": "Add Data preview can stay empty after the preview job reports events"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-315364",
+        "text": "Prevent RFS from accumulating bundles in indexing queue"
+       },
+       {
+        "id": "SPL-322318",
+        "text": "Preinstall checks KV Store marker files issues"
+       },
+       {
+        "id": "SPL-323075",
+        "text": "Defer parsing of persisted SAML roles in search workers"
+       },
+       {
+        "id": "SPL-323195",
+        "text": "SXML Skynet dashboards are not rendering - custom JavaScript error"
+       },
+       {
+        "id": "SPL-323529",
+        "text": "hot-slice PUT cleanup fix to 10.8"
+       },
+       {
+        "id": "SPL-322023",
+        "text": "Review Orphan slices from the hot streaming path"
+       },
+       {
+        "id": "SPL-323544",
+        "text": "High Memory Utilization caused by excessive Capability Checks."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.8.0.3",
+    "date": "2026-12-07",
+    "groups": [
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-321094",
+        "text": "Enable static promotion volume limits by default when the feature flag is absent"
+       },
+       {
+        "id": "SPL-323375",
+        "text": "Recover app install status after a search-head restart"
+       },
+       {
+        "id": "SPL-313482",
+        "text": "shows \"Install Failed\" with raw JSON parse error when a successful app install restarts the search head"
+       }
+      ]
+     },
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-322396",
+        "text": "Splunk Enterprise 10.2.5 Cluster Manager fails to self-recover Search Factor (SF) and Replication Factor (RF) due to stuck buckets in \"bucket size unreported\" state across peers, requiring a CM restart to clear."
+       },
+       {
+        "id": "SPL-323252",
+        "text": "bulk delete retries to 10.8"
+       }
+      ]
+     },
+     {
+      "title": "Admin and CLI issues",
+      "items": [
+       {
+        "id": "SPL-323367",
+        "text": "Read ASCII config lines straight from the stream buffer"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-310562",
+        "text": "Prevent user-scoped SAML cache persistence from triggering global auth reload"
+       },
+       {
+        "id": "SPL-308170",
+        "text": "Make replicationSetting:fileSpecific reloadable"
+       },
+       {
+        "id": "SPL-322419",
+        "text": "Workload rules: add predicate for federated searches"
+       },
+       {
+        "id": "SPL-322457",
+        "text": "AuthN: LoadLDAPUsersThread per-group loop creates a fresh exploredDNs set each iteration, no memoization across groups in one sync pass"
+       },
+       {
+        "id": "SPL-322509",
+        "text": "Validate against providerVerificationMode in data/federated/settings API"
+       },
+       {
+        "id": "SPL-322575",
+        "text": "Share LDAP group cache between precache and synchronous user lookups"
+       },
+       {
+        "id": "SPL-322703",
+        "text": "OAuth2/TLS HttpClientRequest evaluates IP address instead of server certificate"
+       },
+       {
+        "id": "SPL-322724",
+        "text": "system/backup_details_for_lookups missing on KVService stacks"
+       },
+       {
+        "id": "SPL-322740",
+        "text": "Make shared LDAP group caching configurable"
+       },
+       {
+        "id": "SPL-322839",
+        "text": "Improve logging and add metrics for LDAP precache and user lookups"
+       },
+       {
+        "id": "SPL-323232",
+        "text": "Ensure keep-alive is skipped for response id validation (Spoofing strict mode)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.8.0.2",
+    "date": "2026-11-25",
+    "groups": [
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-320516",
+        "text": "Prevent crash on interrupted streaming replication"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-320990",
+        "text": "Fix private search macro owner URL encoding"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-312199",
+        "text": "inputlookup succeeds without the input_file capability in Splunk Enterprise 10.4.0 and Splunk Cloud"
+       },
+       {
+        "id": "SPL-320993",
+        "text": "Users are unable to view or edit the permissions for field extractions after upgrade to 10.6.2.0."
+       },
+       {
+        "id": "SPL-321267",
+        "text": "Scale-in shutdown stuck after disable indexing backoff"
+       },
+       {
+        "id": "SPL-321297",
+        "text": "Restore probing fails the restore when archived bucket contains multiple guidSplunk directories"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "10.7": [
+   {
+    "build": "10.7.0.9",
+    "date": "2026-12-11",
+    "groups": [
+     {
+      "title": "Saved search, alerting, scheduling, and job management issues",
+      "items": [
+       {
+        "id": "SPL-323815",
+        "text": "Add Data preview can stay empty after the preview job reports events"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-315797",
+        "text": "Navigation menu customizations for Search app via Web UI revert upon saving and fail to persist"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-315364",
+        "text": "Prevent RFS from accumulating bundles in indexing queue"
+       },
+       {
+        "id": "SPL-317632",
+        "text": "Configure private connectivity with Unified Identity by fixing the SCS url."
+       },
+       {
+        "id": "SPL-322317",
+        "text": "Preinstall checks KV Store marker files issues"
+       },
+       {
+        "id": "SPL-323076",
+        "text": "Defer parsing of persisted SAML roles in search workers"
+       },
+       {
+        "id": "SPL-323195",
+        "text": "SXML Skynet dashboards are not rendering - custom JavaScript error"
+       },
+       {
+        "id": "SPL-324182",
+        "text": "Remove OIDC token response bodies from splunkd logs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.7.0.8",
+    "date": "2026-12-05",
+    "groups": [
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-322395",
+        "text": "Splunk Enterprise 10.2.5 Cluster Manager fails to self-recover Search Factor (SF) and Replication Factor (RF) due to stuck buckets in \"bucket size unreported\" state across peers, requiring a CM restart to clear."
+       },
+       {
+        "id": "SPL-323251",
+        "text": "bulk delete retries to 10.7"
+       }
+      ]
+     },
+     {
+      "title": "Admin and CLI issues",
+      "items": [
+       {
+        "id": "SPL-323366",
+        "text": "Read ASCII config lines straight from the stream buffer"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-323374",
+        "text": "Recover app install status after a search-head restart"
+       },
+       {
+        "id": "SPL-313482",
+        "text": "shows \"Install Failed\" with raw JSON parse error when a successful app install restarts the search head"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-322418",
+        "text": "Workload rules: add predicate for federated searches"
+       },
+       {
+        "id": "SPL-322456",
+        "text": "AuthN: LoadLDAPUsersThread per-group loop creates a fresh exploredDNs set each iteration, no memoization across groups in one sync pass"
+       },
+       {
+        "id": "SPL-322513",
+        "text": "Validate against providerVerificationMode in data/federated/settings API"
+       },
+       {
+        "id": "SPL-322573",
+        "text": "Share LDAP group cache between precache and synchronous user lookups"
+       },
+       {
+        "id": "SPL-322702",
+        "text": "OAuth2/TLS HttpClientRequest evaluates IP address instead of server certificate"
+       },
+       {
+        "id": "SPL-322723",
+        "text": "system/backup_details_for_lookups missing on KVService stacks"
+       },
+       {
+        "id": "SPL-322739",
+        "text": "Make shared LDAP group caching configurable"
+       },
+       {
+        "id": "SPL-322838",
+        "text": "Improve logging and add metrics for LDAP precache and user lookups"
+       },
+       {
+        "id": "SPL-323164",
+        "text": "Avoid WARN logs when probing opaque session tokens as JWTs"
+       },
+       {
+        "id": "SPL-323427",
+        "text": "Ensure keep-alive is skipped for response id validation (Spoofing strict mode)"
+       },
+       {
+        "id": "SPL-323543",
+        "text": "High Memory Utilization caused by excessive Capability Checks."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.7.0.7",
+    "date": "2026-11-24",
+    "groups": [
+     {
+      "title": "Saved search, alerting, scheduling, and job management issues",
+      "items": [
+       {
+        "id": "SPL-313132",
+        "text": "Local host names not appearing in alert - \"CMC Alert - Unknown Certificate Authority Certificates\""
+       }
+      ]
+     },
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-320195",
+        "text": "Indexers crashing (SIGSEGV at 0x10) Crashing thread: BatchSearch after upgrading to 10.4.4"
+       }
+      ]
+     },
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-320515",
+        "text": "Prevent crash on interrupted streaming replication"
+       },
+       {
+        "id": "SPL-321630",
+        "text": "Indexer cluster bundle reload intermittently fails with \"inject_service_pd_failed\" / \"reload is not safe\", triggering unexpected cluster rolling restart"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-308170",
+        "text": "Make replicationSetting:fileSpecific reloadable"
+       },
+       {
+        "id": "SPL-317305",
+        "text": "Make replicationSettings reloadable"
+       },
+       {
+        "id": "SPL-308335",
+        "text": "SHC scaling design for SAML auth cache refresh using rendezvous ownership"
+       },
+       {
+        "id": "SPL-310562",
+        "text": "Prevent user-scoped SAML cache persistence from triggering global auth reload"
+       },
+       {
+        "id": "SPL-312199",
+        "text": "inputlookup succeeds without the input_file capability in Splunk Enterprise 10.4.0 and Splunk Cloud"
+       },
+       {
+        "id": "SPL-315774",
+        "text": "Adjust async auth default values based on PSR testing"
+       },
+       {
+        "id": "SPL-317632",
+        "text": "Configure private connectivity with Unified Identity by fixing the SCS url."
+       },
+       {
+        "id": "SPL-321108",
+        "text": "Deduplicate collection-cache fetch preparation before KVService stats"
+       },
+       {
+        "id": "SPL-321266",
+        "text": "Scale-in shutdown stuck after disable indexing backoff"
+       },
+       {
+        "id": "SPL-321296",
+        "text": "Restore probing fails the restore when archived bucket contains multiple guidSplunk directories"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.7.0.6",
+    "date": "2026-11-12",
+    "groups": [
+     {
+      "title": "Admin and CLI issues",
+      "items": [
+       {
+        "id": "SPL-314164",
+        "text": "zzz_cloud_build_defaults shadows alert_webhook, silently disabling webhook alerts in Cloud after restart"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-320967",
+        "text": "SPL-320434: Restore Manage Apps UI assets on Windows/macOS"
+       },
+       {
+        "id": "SPL-320989",
+        "text": "SPL-313113 Fix private search macro owner URL encoding"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-320210",
+        "text": "Search startup regresses after 10.6 upgrade due to redundant Decouple config refresh"
+       },
+       {
+        "id": "SPL-320389",
+        "text": "Remove eMudhra emSign and AAA Certificate Services roots from grpcio and botocore CA bundles"
+       },
+       {
+        "id": "SPL-320992",
+        "text": "SPL-320944 Users are unable to view or edit the permissions for field extractions after upgrade to 10.6.2.0."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.7.0.5",
+    "date": "2026-11-04",
+    "groups": [
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-319104",
+        "text": "Canadian time zones are missing from User preferences in Splunk Web"
+       }
+      ]
+     },
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-319853",
+        "text": "Harden REST SPL serialization (FS-190)"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-318579",
+        "text": "Reduce impact of high disc pressure making hold longer than expected"
+       },
+       {
+        "id": "SPL-319573",
+        "text": "SessionManager::timeoutSessions can log a false clock warning and delete a session when the sweep takes too long"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "10.6": [
+   {
+    "build": "10.6.3.2",
+    "date": "2026-12-14",
+    "groups": [
+     {
+      "title": "Saved search, alerting, scheduling, and job management issues",
+      "items": [
+       {
+        "id": "SPL-323814",
+        "text": "Add Data preview can stay empty after the preview job reports events"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-315797",
+        "text": "Navigation menu customizations for Search app via Web UI revert upon saving and fail to persist"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-315364",
+        "text": "Prevent RFS from accumulating bundles in indexing queue"
+       },
+       {
+        "id": "SPL-317631",
+        "text": "Configure private connectivity with Unified Identity by fixing the SCS url."
+       },
+       {
+        "id": "SPL-317946",
+        "text": "Perform postgres analyze on completion of kvstore migration"
+       },
+       {
+        "id": "SPL-322319",
+        "text": "Preinstall checks KV Store marker files issues"
+       },
+       {
+        "id": "SPL-322417",
+        "text": "Workload rules: add predicate for federated searches"
+       },
+       {
+        "id": "SPL-323077",
+        "text": "Defer parsing of persisted SAML roles in search workers"
+       },
+       {
+        "id": "SPL-323195",
+        "text": "SXML Skynet dashboards are not rendering - custom JavaScript error"
+       },
+       {
+        "id": "SPL-323708",
+        "text": "Authentication Extension - log enhancement"
+       },
+       {
+        "id": "SPL-324181",
+        "text": "Remove OIDC token response bodies from splunkd logs"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.3.1",
+    "date": "2026-12-05",
+    "groups": [
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-322016",
+        "text": "bulk delete retries to 10.6"
+       }
+      ]
+     },
+     {
+      "title": "Admin and CLI issues",
+      "items": [
+       {
+        "id": "SPL-323368",
+        "text": "Read ASCII config lines straight from the stream buffer"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-323373",
+        "text": "Recover app install status after a search-head restart"
+       },
+       {
+        "id": "SPL-313482",
+        "text": "shows \"Install Failed\" with raw JSON parse error when a successful app install restarts the search head"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-316597",
+        "text": "Avoid WARN logs when probing opaque session tokens as JWTs"
+       },
+       {
+        "id": "SPL-323231",
+        "text": "Ensure keep-alive is skipped for response id validation (Spoofing strict mode)"
+       },
+       {
+        "id": "SPL-323542",
+        "text": "High Memory Utilization caused by excessive Capability Checks."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.3.0",
+    "date": "2026-12-02",
+    "groups": [
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-310603",
+        "text": "Change the audit.log ordering to only emit after a search has successfully dispatched"
+       }
+      ]
+     },
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-322387",
+        "text": "Splunk Enterprise 10.2.5 Cluster Manager fails to self-recover Search Factor (SF) and Replication Factor (RF) due to stuck buckets in \"bucket size unreported\" state across peers, requiring a CM restart to clear."
+       },
+       {
+        "id": "SPL-322539",
+        "text": "Bucket merge REST completion and status guards"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-304380",
+        "text": "KV Store should reject documents whose indexed data exceeds limit"
+       },
+       {
+        "id": "SPL-308170",
+        "text": "Make replicationSetting:fileSpecific reloadable"
+       },
+       {
+        "id": "SPL-308335",
+        "text": "SHC scaling design for SAML auth cache refresh using rendezvous ownership"
+       },
+       {
+        "id": "SPL-308776",
+        "text": "KVService optimization: Reduce repeated JSONB detoast cost on wide projection reads (detoast-once LATERAL)"
+       },
+       {
+        "id": "SPL-312199",
+        "text": "inputlookup succeeds without the input_file capability in Splunk Enterprise 10.4.0 and Splunk Cloud"
+       },
+       {
+        "id": "SPL-315632",
+        "text": "Add phase-level observability for authentication reloads"
+       },
+       {
+        "id": "SPL-315774",
+        "text": "Adjust async auth default values based on PSR testing"
+       },
+       {
+        "id": "SPL-315981",
+        "text": "No retry on the inputlookup + bad connection on the pdl driver can realized in KV lookup (read) failures"
+       },
+       {
+        "id": "SPL-317610",
+        "text": "Add telemetry for PDL readiness"
+       },
+       {
+        "id": "SPL-319041",
+        "text": "system/backup_details_for_lookups missing on KVService stacks"
+       },
+       {
+        "id": "SPL-321411",
+        "text": "Validate against providerVerificationMode in data/federated/settings API"
+       },
+       {
+        "id": "SPL-322455",
+        "text": "AuthN: LoadLDAPUsersThread per-group loop creates a fresh exploredDNs set each iteration, no memoization across groups in one sync pass"
+       },
+       {
+        "id": "SPL-322572",
+        "text": "Share LDAP group cache between precache and synchronous user lookups"
+       },
+       {
+        "id": "SPL-322704",
+        "text": "OAuth2/TLS HttpClientRequest evaluates IP address instead of server certificate"
+       },
+       {
+        "id": "SPL-322738",
+        "text": "Make shared LDAP group caching configurable"
+       },
+       {
+        "id": "SPL-322837",
+        "text": "Improve logging and add metrics for LDAP precache and user lookups"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.2.5",
+    "date": "2026-11-18",
+    "groups": [
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-282838",
+        "text": "KV Store Backup fails with MONGOC_ERROR_MAX_TIME_MS_EXPIRED, causing KV Store Restore Failures"
+       }
+      ]
+     },
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-320514",
+        "text": "Prevent crash on interrupted streaming replication"
+       },
+       {
+        "id": "SPL-321630",
+        "text": "Indexer cluster bundle reload intermittently fails with \"inject_service_pd_failed\" / \"reload is not safe\", triggering unexpected cluster rolling restart"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-315023",
+        "text": "Remove Storage Engine and Port number line after migration to PDL"
+       },
+       {
+        "id": "SPL-318585",
+        "text": "postgres_admin auth drift leaves SHC without leader and blocks KV migration"
+       },
+       {
+        "id": "SPL-317611",
+        "text": "Add telemetry for Postgres readiness"
+       },
+       {
+        "id": "SPL-320328",
+        "text": "fix S2S token bypass and token logging"
+       },
+       {
+        "id": "SPL-320748",
+        "text": "Survive SHC id change: new etcd user with password stored in storage/passwords"
+       },
+       {
+        "id": "SPL-321268",
+        "text": "Scale-in shutdown stuck after disable indexing backoff"
+       },
+       {
+        "id": "SPL-321295",
+        "text": "Restore probing fails the restore when archived bucket contains multiple guidSplunk directories"
+       },
+       {
+        "id": "SPL-321369",
+        "text": "Avoid MongoDB FCV queries in verbose KVStore status after migration"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.2.4",
+    "date": "2026-11-12",
+    "groups": [
+     {
+      "title": "Saved search, alerting, scheduling, and job management issues",
+      "items": [
+       {
+        "id": "SPL-313132",
+        "text": "Local host names not appearing in alert - \"CMC Alert - Unknown Certificate Authority Certificates\""
+       }
+      ]
+     },
+     {
+      "title": "Admin and CLI issues",
+      "items": [
+       {
+        "id": "SPL-314164",
+        "text": "zzz_cloud_build_defaults shadows alert_webhook, silently disabling webhook alerts in Cloud after restart"
+       }
+      ]
+     },
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-320966",
+        "text": "SPL-320434: Restore Manage Apps UI assets on Windows/macOS"
+       },
+       {
+        "id": "SPL-320988",
+        "text": "SPL-313113 Fix private search macro owner URL encoding"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-317611",
+        "text": "Add telemetry for Postgres readiness"
+       },
+       {
+        "id": "SPL-320390",
+        "text": "Remove eMudhra emSign and AAA Certificate Services roots from grpcio and botocore CA bundles"
+       },
+       {
+        "id": "SPL-320991",
+        "text": "SPL-320944 Users are unable to view or edit the permissions for field extractions after upgrade to 10.6.2.0."
+       },
+       {
+        "id": "SPL-321109",
+        "text": "Deduplicate collection-cache fetch preparation before KVService stats"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.2.3",
+    "date": "2026-11-06",
+    "groups": [
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-319855",
+        "text": "Harden REST SPL serialization (FS-190)"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-318579",
+        "text": "Reduce impact of high disc pressure making hold longer than expected"
+       },
+       {
+        "id": "SPL-320209",
+        "text": "Search startup regresses after 10.6 upgrade due to redundant Decouple config refresh"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.2.2",
+    "date": "2026-10-30",
+    "groups": [
+     {
+      "title": "Splunk Web and interface issues",
+      "items": [
+       {
+        "id": "SPL-319104",
+        "text": "Canadian time zones are missing from User preferences in Splunk Web"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-319575",
+        "text": "SessionManager::timeoutSessions can log a false clock warning and delete a session when the sweep takes too long"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.2.1",
+    "date": "2026-10-27",
+    "groups": [
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-274754",
+        "text": "source=\"\" default field is empty in searches with the 'tstats' command"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-316120",
+        "text": "Provide detailed info message in kvstore-status"
+       },
+       {
+        "id": "SPL-318383",
+        "text": "Fix telemetry shutdown crash in metrics handler"
+       },
+       {
+        "id": "SPL-318563",
+        "text": "WLM abort doesn't give UI reason for abort"
+       },
+       {
+        "id": "SPL-318570",
+        "text": "Move SessionManager map gauge publication out of session hot paths"
+       },
+       {
+        "id": "SPL-319044",
+        "text": "Investigate duplicate Ingest Actions ruleset names in 000-self-service"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.2.0",
+    "date": "2026-10-20",
+    "groups": [
+     {
+      "title": "Data input issues",
+      "items": [
+       {
+        "id": "SPL-312665",
+        "text": "Splunk tcpout with useACK=true can cause pipeline blockage."
+       }
+      ]
+     },
+     {
+      "title": "Search issues",
+      "items": [
+       {
+        "id": "SPL-317357",
+        "text": "Prevent cross-user dispatch artifact takeover through caller-supplied SID reuse"
+       }
+      ]
+     },
+     {
+      "title": "Indexer and indexer clustering issues",
+      "items": [
+       {
+        "id": "SPL-317779",
+        "text": "CM HA maintenance mode is not preserved across switchover"
+       },
+       {
+        "id": "SPL-317894",
+        "text": "Add filter modular inputs to dry run"
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-297724",
+        "text": "Fix KVStore preinstall checks"
+       },
+       {
+        "id": "SPL-314198",
+        "text": "PgBouncer exits after nanny reports successful TLS startup"
+       },
+       {
+        "id": "SPL-317631",
+        "text": "Configure private connectivity with Unified Identity by fixing the SCS url."
+       },
+       {
+        "id": "SPL-317665",
+        "text": "Fix GCP SmartBus KMS project selection and receipt key metadata"
+       },
+       {
+        "id": "SPL-317710",
+        "text": "Collection with replicate=true having 0 data, throws search error"
+       },
+       {
+        "id": "SPL-318262",
+        "text": "Fix reportHotBucket stuck during Shutdown"
+       },
+       {
+        "id": "SPL-318312",
+        "text": "Investigate Mongo crashes after certificate rotation"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "build": "10.6.1.0",
+    "date": "2026-10-09",
+    "groups": [
+     {
+      "title": "Distributed deployment, forwarder, deployment server issues",
+      "items": [
+       {
+        "id": "SPL-316455",
+        "text": "Prevent mass app uninstall during DS reload"
+       }
+      ]
+     },
+     {
+      "title": "Saved search, alerting, scheduling, and job management issues",
+      "items": [
+       {
+        "id": "SPL-316461",
+        "text": "Restored DMA/RA summary-in-progress entries are not removed after delegated searches complete"
+       },
+       {
+        "id": "SPL-317104",
+        "text": "Make next-run checkpoint retention schedule-aware for low-frequency searches"
+       }
+      ]
+     },
+     {
+      "title": "Distributed search and search head clustering issues",
+      "items": [
+       {
+        "id": "SPL-316764",
+        "text": "After upgrading to 10.2.2, customer can't export results to csv"
+       }
+      ]
+     },
+     {
+      "title": "Universal forwarder issues",
+      "items": [
+       {
+        "id": "SPL-317378",
+        "text": "Stop systemd-managed Splunk during preinstall"
+       }
+      ]
+     },
+     {
+      "title": "Upgrade issues",
+      "items": [
+       {
+        "id": "SPL-315973",
+        "text": "Latest Splunk UF upgrade packages are not stopping splunkd when upgrading."
+       }
+      ]
+     },
+     {
+      "title": "Uncategorized issues",
+      "items": [
+       {
+        "id": "SPL-315947",
+        "text": "WLM: track and manage non-detached federated search processes on the RSH"
+       },
+       {
+        "id": "SPL-316118",
+        "text": "Admission rules: add predicate for federated searches"
+       },
+       {
+        "id": "SPL-314840",
+        "text": "Mass App Uninstall on 50 plus UF Clients in Splunk Enterprise 10.4.2"
+       },
+       {
+        "id": "SPL-316498",
+        "text": "Respect replication period for RFS common bundle sync"
+       },
+       {
+        "id": "SPL-316858",
+        "text": "Missing delimiter when fetching groupNames in SAML script"
+       },
+       {
+        "id": "SPL-316869",
+        "text": "KV Store config remains stale when removing member acting as both SHC and KV Store captain"
+       },
+       {
+        "id": "SPL-317465",
+        "text": "Fix C3 button does not open AI side panel"
+       },
+       {
+        "id": "SPL-317522",
+        "text": "Fix cohosted PDL replicate=false lookups being dispatched to indexers"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "generated": "2026-12-17T09:33:15Z"
+}

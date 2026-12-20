@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Test release and advisory feeds
+        run: python3 -B scripts/test_feeds.py
+
       - name: Build versions.json
         env:
           # Yalnızca api.github.com isteklerinde kullanılır (kimliksiz istekler runner'da 403 alıyor).

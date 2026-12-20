@@ -89,6 +89,8 @@ def collect():
         offset += len(results)
         if not results or (total is not None and offset >= total):
             break
+    if (total is not None and offset < total) or (total is None and results):
+        raise RuntimeError(f"Incomplete catalog: {offset} of {total} results")
     if len(by_appid) < 100:
         raise RuntimeError(f"Splunkbase: only {len(by_appid)} apps (total {total})")
     apps = sorted(by_appid.values(), key=lambda e: e["appid"].lower())
@@ -109,8 +111,10 @@ def main():
         previous = {}
     try:
         apps = collect()
+        if len(apps) < len(previous.get("apps", [])) * 0.8:
+            raise RuntimeError("Unexpected catalog size drop (>20%)")
     except Exception as e:  # noqa: BLE001
-        print(f"apps.json kept: {e}")
+        print(f"::warning::apps.json kept: {e}")
         return
     # Aynı sürüm için önceki tarih korunur (kaynak tarih vermediyse).
     old = {(a["appid"], a["version"]): a for a in previous.get("apps", [])}

@@ -75,28 +75,44 @@ def iso_date(value):
 
 # --- Splunk Enterprise -------------------------------------------------------
 
-def enterprise():
+def enterprise(previous=()):
     index = fetch(ENTERPRISE_INDEX)
     lines = sorted(set(re.findall(r'release-notes/(\d+\.\d+)(?=["/#?])', index)), key=vkey, reverse=True)
     if not lines:
         raise RuntimeError("no release lines on the release notes index")
     out = []
-    for line in lines[:ENTERPRISE_LINES]:
-        page_url = f"{ENTERPRISE_INDEX}/{line}/fixed-issues/fixed-issues"
-        page = fetch(page_url)
+    warnings = []
+    successful = 0
+    for line in lines:
+        if successful >= ENTERPRISE_LINES:
+            break
+        # Üst adres, eski serilerde dizine, 10.9'da doğrudan sürüm sayfasına yönlenir.
+        page_url = f"{ENTERPRISE_INDEX}/{line}/fixed-issues"
+        try:
+            page = fetch(page_url)
+        except Exception as exc:
+            warnings.append(f"{line}: {exc}")
+            out.extend(item for item in previous if item["line"] == line)
+            continue
         escaped = re.escape(line)
         # 10.6.2 ve 10.6.2.5 gibi dört parçalı sürümler de.
-        found = set(re.findall(rf"splunk-enterprise-({escaped}(?:\.\d+)+)-fixed-issues", page))
+        pattern = rf'/{escaped}/fixed-issues/((?:fixed-issues/)?splunk-enterprise-({escaped}(?:\.\d+)+)-fixed-issues)(?=["?#])'
+        found = {version: path for path, version in re.findall(pattern, page)}
         if not found:
-            found = {line + ".0"}
-        for version in found:
+            warnings.append(f"{line}: no fixed releases")
+            out.extend(item for item in previous if item["line"] == line)
+            continue
+        successful += 1
+        for version, path in found.items():
             out.append({
                 "version": version,
                 "line": line,
                 "released": None,
-                "notesURL": f"{page_url}/splunk-enterprise-{version}-fixed-issues",
+                "notesURL": f"{page_url}/{path}",
             })
-    return newest_first(out)
+    if not successful:
+        raise RuntimeError("; ".join(warnings) or "no enterprise releases")
+    return newest_first(out), warnings
 
 
 # --- Enterprise Security ------------------------------------------------------
@@ -191,7 +207,14 @@ def _clean(value):
     return "" if value in ("", "-", "NA", "N/A", "None") else value
 
 
-def _lines(raw):
+def _lines(raw, positional=False):
+    if positional:
+        # Keep placeholders between product rows, including leading missing fixes.
+        text = re.sub(r"<br\s*/?>", "___SPL_ROW___", raw or "", flags=re.I)
+        rows = [_clean(_text(row)) for row in text.split("___SPL_ROW___")] if raw else []
+        if rows and not rows[-1] and text.rstrip().endswith("___SPL_ROW___"):
+            rows.pop()
+        return rows
     return [x.strip(" ") for x in _text(raw, True).split("\n") if x.strip(" ") and x.strip(" ") not in ("-", "NA")]
 
 
@@ -231,8 +254,8 @@ def advisories():
             "cvssVector": _clean(_text(cells.get("CVSS Vector"))),
             "cwe": _clean(_text(cells.get("CWE"))),
             "products": _lines(cells.get("Affected Product")),
-            "fixedVersions": _lines(cells.get("Fixed Versions")),
-            "affectedVersions": _lines(cells.get("Affected Versions")),
+            "fixedVersions": _lines(cells.get("Fixed Versions"), positional=True),
+            "affectedVersions": _lines(cells.get("Affected Versions"), positional=True),
             "components": _lines(cells.get("Affected Components")),
             "description": _text(cells.get("Description")),
             "solution": _clean(_text(cells.get("Solution"))),
@@ -256,7 +279,7 @@ def main():
     today = dt.date.today().isoformat()
 
     products, errors = {}, {}
-    for name, job in (("enterprise", lambda: (enterprise(), [])), ("es", es), ("escu", escu)):
+    for name, job in (("enterprise", lambda: enterprise(prev_products.get("enterprise", []))), ("es", es), ("escu", escu)):
         try:
             items, warnings = job()
             if warnings:
@@ -278,6 +301,8 @@ def main():
 
     doc = {"schema": 1, "products": products, "advisories": advs}
     if errors:
+        for name in errors:
+            print(f"::warning::Release feed incomplete for {name}")
         doc["errors"] = errors
     # İçerik değişmediyse generatedAt de değişmesin (gereksiz commit olmasın).
     comparable = {k: v for k, v in previous.items() if k != "generatedAt"}
